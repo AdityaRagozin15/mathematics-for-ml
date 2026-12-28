@@ -22,11 +22,9 @@ def vector_check(a, b=None):
     else:
         if not a or not b:
             raise ValueError("Empty Vector Provided")
-
         elif len(a) != len(b):
             raise ValueError("Vectors must be of equal length")
-
-
+        
 def vector_add(a, b):
     """Add two vectors element by element.
 
@@ -41,13 +39,10 @@ def vector_add(a, b):
         ValueError: If either vector is empty or their lengths differ.
     """
     vector_check(a, b)
-
     result = []
     for i in range(len(a)):
         result.append(a[i] + b[i])
-
     return result
-
 
 def vector_sub(a, b):
     """Subtract the second vector from the first element by element.
@@ -63,13 +58,10 @@ def vector_sub(a, b):
         ValueError: If either vector is empty or their lengths differ.
     """
     vector_check(a, b)
-
     result = []
     for i in range(len(a)):
         result.append(a[i] - b[i])
-
     return result
-
 
 def vector_mult(a, k):
     """Multiply a vector by a scalar.
@@ -85,13 +77,10 @@ def vector_mult(a, k):
         ValueError: If the input vector is empty.
     """
     vector_check(a)
-
     result = []
     for elt in a:
         result.append(elt * k)
-
     return result
-
 
 def vector_dotproduct(a, b):
     """Calculate the dot product of two vectors.
@@ -107,13 +96,10 @@ def vector_dotproduct(a, b):
         ValueError: If either vector is empty or their lengths differ.
     """
     vector_check(a, b)
-
     result = 0
     for i in range(len(a)):
         result += a[i] * b[i]
-
     return result
-
 
 def vector_norm(a):
     """Calculate the Euclidean (L2) norm of a vector.
@@ -130,7 +116,6 @@ def vector_norm(a):
     result = vector_dotproduct(a, a)
     return math.sqrt(result)
 
-
 def unit_vector(a):
     """Normalize a vector to unit length while preserving its direction.
 
@@ -144,10 +129,8 @@ def unit_vector(a):
         ValueError: If the input vector is empty or has zero norm.
     """
     norm = vector_norm(a)
-
     if norm == 0:
         raise ValueError("Vector has 0 norm")
-
     return vector_mult(a, k =1 / norm)
 
 
@@ -167,7 +150,6 @@ def cosine_similarity(a, b):
     """
     u1 = unit_vector(a)
     u2 = unit_vector(b)
-
     return vector_dotproduct(u1, u2)
 
 
@@ -207,7 +189,6 @@ def multiplecasescheck(custom_function, reference_function, valid_cases):
         status = result_check(expected_result, actual_result)
         if status:
             passed += 1
-
         print(f"Case {index}: {status}")
     return passed, len(valid_cases)
 
@@ -286,9 +267,7 @@ def input_mutation_check(custom_function, valid_cases):
             passed += 1
         print(f"Case {index}: {status}")
     return passed, len(valid_cases)
-
-
-            
+    
 # Testing Portion
 if __name__ == "__main__":
     invalid_binary_cases = [

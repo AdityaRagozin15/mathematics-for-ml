@@ -10,7 +10,6 @@ from Vector_Operations import (
     input_mutation_check
 )
 
-
 def matrix_check(A):
     """Validate the structure of an input matrix.
 
@@ -25,13 +24,11 @@ def matrix_check(A):
         raise ValueError("Empty Matrix Detected")
 
     exp = len(A[0])
-
     for i in A:
         if len(i) != exp:
             raise ValueError("Rows must have equal lengths.")
         elif not i:
             raise ValueError("Empty Matrix Detected")
-
 
 def matrix_shape(A):
     """Determine the dimensions of a matrix.
@@ -46,12 +43,9 @@ def matrix_shape(A):
         ValueError: If the matrix is invalid.
     """
     matrix_check(A)
-
     rows = len(A)
     columns = len(A[0])
-
     return rows, columns
-
 
 def matrix_addition(A, B):
     """Calculate the element-wise addition of two matrices.
@@ -69,15 +63,11 @@ def matrix_addition(A, B):
     """
     if matrix_shape(A) != matrix_shape(B):
         raise ValueError("Matrices must have equal dimensions")
-
     result = []
-
     for i in range(len(A)):
         res = vector_add(A[i], B[i])
         result.append(res)
-
     return result
-
 
 def matrix_subtraction(A, B):
     """Calculate the element-wise subtraction of two matrices.
@@ -95,15 +85,11 @@ def matrix_subtraction(A, B):
     """
     if matrix_shape(A) != matrix_shape(B):
         raise ValueError("Matrices must have equal dimensions")
-
     result = []
-
     for i in range(len(A)):
         res = vector_sub(A[i], B[i])
         result.append(res)
-
     return result
-
 
 def matrix_mult_scalar(A, k):
     """Multiply a matrix by a scalar.
@@ -119,15 +105,11 @@ def matrix_mult_scalar(A, k):
         ValueError: If the matrix is invalid.
     """
     matrix_check(A)
-
     result = []
-
     for i in range(len(A)):
         res = vector_mult(A[i], k)
         result.append(res)
-
     return result
-
 
 def matrix_transpose(A):
     """Calculate the transpose of a matrix.
@@ -143,15 +125,11 @@ def matrix_transpose(A):
     """
     result = []
     rows, columns = matrix_shape(A)
-
     for j in range(columns):
         res = []
-
         for i in range(rows):
             res.append(A[i][j])
-
         result.append(res)
-
     return result
 
 
@@ -177,17 +155,12 @@ def matrix_mult(A, B):
 
     result = []
     restrans = matrix_transpose(B)
-
     for i in range(rowsa):
         res = []
-
         for j in range(columnsb):
             res.append(vector_dotproduct(A[i], restrans[j]))
-
         result.append(res)
-
     return result
-
 
 def identity_matrix(n):
     """Generate an identity matrix of size n by n.
@@ -203,22 +176,16 @@ def identity_matrix(n):
     """
     if type(n) is not int or n <= 0:
         raise ValueError("n must be a positive integer")
-
     result = []
-
     for i in range(n):
         res = []
-
         for j in range(n):
             if i == j:
                 res.append(1)
             else:
                 res.append(0)
-
         result.append(res)
-
     return result
-
 
 if __name__ == "__main__":
 
@@ -364,10 +331,8 @@ if __name__ == "__main__":
 
     for name, custom, reference, valid, invalid in operations:
         print(name)
-
         for args in valid:
             assert np.shape(custom(*args)) == np.shape(reference(*args))
-
         passed, total = multiplecasescheck(custom, reference, valid)
         valid_passed += passed
         valid_total += total
@@ -402,3 +367,5 @@ if __name__ == "__main__":
     print(f"Passed: {total_passed}")
     print(f"Failed: {total_failed}")
     print(f"Success rate: {success_rate:.2f}%")
+
+
