@@ -250,7 +250,6 @@ def split_case_check(custom_function, reference_function, valid_cases):
     """
     passed = 0
     total = len(valid_cases)
-
     for index, args in enumerate(valid_cases, start=1):
         expected_A, expected_b = reference_function(*args)
         actual_A, actual_b = custom_function(*args)
@@ -261,16 +260,12 @@ def split_case_check(custom_function, reference_function, valid_cases):
             and np.allclose(expected_A, actual_A)
             and np.allclose(expected_b, actual_b)
         )
-
         if status:
             passed += 1
-
         print(f"Case {index}: {status}")
-
     return passed, total
 
 if __name__ == "__main__":
-
     augmented_cases = [
         (A, b),
         ([[1]], [5]),
@@ -278,7 +273,6 @@ if __name__ == "__main__":
         ([[1, 2, 3], [4, 5, 6]], [7, 8]),
         ([[1.5, -2.5], [3.5, 4.5]], [0.5, -1.5])
     ]
-
     split_cases = [
         (M,),
         ([[1, 5]],),
@@ -286,7 +280,6 @@ if __name__ == "__main__":
         ([[1, 2, 3, 7], [4, 5, 6, 8]],),
         ([[1.5, -2.5, 0.5], [3.5, 4.5, -1.5]],)
     ]
-
     matrix_vector_cases = [
         (A, x),
         ([[5]], [3]),
@@ -294,7 +287,6 @@ if __name__ == "__main__":
         ([[1, 2, 3], [4, 5, 6]], [1, 2, 3]),
         ([[1.5, -2.5], [3.5, 4.5]], [-2, 0.5])
     ]
-
     residual_cases = [
         (A, x1, b),
         (A, x2, b),
@@ -302,7 +294,6 @@ if __name__ == "__main__":
         ([[1, 2], [3, 4]], [1, 2], [5, 11]),
         ([[1, 2, 3], [4, 5, 6]], [1, 2, 3], [10, 20])
     ]
-
     solution_cases = [
         (A, x1, b),
         (A, x2, b),
@@ -314,7 +305,6 @@ if __name__ == "__main__":
         ([[1]], [0.5], [0], 0.5),
         ([[1, 2, 3]], [1, 2, 3], [14])
     ]
-
     forward_cases = [
         (L, b_lower),
         ([[2]], [8]),
@@ -326,7 +316,6 @@ if __name__ == "__main__":
           [4, 2, 5, 0],
           [1, 2, 3, 4]], [2, 7, 23, 30])
     ]
-
     backward_cases = [
         (U, b_upper),
         ([[2]], [8]),
@@ -338,7 +327,6 @@ if __name__ == "__main__":
           [0, 0, 5, 3],
           [0, 0, 0, 4]], [10, 12, 15, 16])
     ]
-
     invalid_augmented_cases = [
         ([], [1]),
         ([[]], [1]),
@@ -347,7 +335,6 @@ if __name__ == "__main__":
         ([[1, 2], [3, 4]], [1]),
         ([[1]], [1, 2])
     ]
-
     invalid_split_cases = [
         ([],),
         ([[]],),
@@ -355,7 +342,6 @@ if __name__ == "__main__":
         ([[1], [2]],),
         ([[1, 2], [3]],)
     ]
-
     invalid_matrix_vector_cases = [
         ([], [1]),
         ([[]], [1]),
@@ -364,7 +350,6 @@ if __name__ == "__main__":
         ([[1, 2]], [1]),
         ([[1]], [1, 2])
     ]
-
     invalid_residual_cases = [
         ([], [1], [1]),
         ([[]], [1], [1]),
@@ -374,12 +359,10 @@ if __name__ == "__main__":
         ([[1, 2]], [1], [1]),
         ([[1]], [1], [1, 2])
     ]
-
     invalid_solution_cases = invalid_residual_cases + [
         (A, x1, b, -1),
         ([[1]], [1], [1], -0.001)
     ]
-
     invalid_forward_cases = [
         ([], [1]),
         ([[]], [1]),
@@ -392,7 +375,6 @@ if __name__ == "__main__":
         ([[1, 0], [2, 0]], [1, 2]),
         ([[0]], [1])
     ]
-
     invalid_backward_cases = [
         ([], [1]),
         ([[]], [1]),
@@ -405,7 +387,6 @@ if __name__ == "__main__":
         ([[1, 2], [0, 0]], [1, 2]),
         ([[0]], [1])
     ]
-
     test_groups = [
         ("Augmented Matrix", augmented_matrix,
          reference_augmented_matrix, augmented_cases, invalid_augmented_cases),
@@ -437,28 +418,19 @@ if __name__ == "__main__":
     mutation_total = 0
 
     for name, custom, reference, valid, invalid in test_groups:
-
         print(f"{name} - Valid Cases")
-
         if custom is split_aug_matrix:
             passed, total = split_case_check(custom, reference, valid)
         else:
             passed, total = multiplecasescheck(custom, reference, valid)
-
         valid_passed += passed
         valid_total += total
-
         print(f"{name} - Invalid Cases")
-
         passed, total = invalid_case_check(custom, invalid)
-
         invalid_passed += passed
         invalid_total += total
-
         print(f"{name} - Input Mutation")
-
         passed, total = input_mutation_check(custom, valid)
-
         mutation_passed += passed
         mutation_total += total
 
@@ -471,4 +443,3 @@ if __name__ == "__main__":
     print(f"Input Mutation: {mutation_passed}/{mutation_total}")
     print(f"Total Passed: {total_passed}/{total_tests}")
     print(f"Total Failed: {total_tests-total_passed}")
-
